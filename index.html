@@ -94,6 +94,7 @@ const tasks = [
   "Рассказать интересную историю, связанную с именинником.",
   "Рассказать интересную историю, связанную с именинником."
 ];
+const cards = tasks.map((text, index) => ({ number: index + 1, text }));
 const spin = document.querySelector('#spin');
 const disc = document.querySelector('.disc');
 const label = document.querySelector('#label');
@@ -101,11 +102,9 @@ const task = document.querySelector('#task');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 let deck = [];
 let angle = 0;
-let played = 0;
 spin.addEventListener('click', () => {
   if (!deck.length) {
-    deck = tasks.slice();
-    played = 0;
+    deck = cards.slice();
   }
   spin.disabled = true;
   spin.textContent = 'Крутится…';
@@ -114,9 +113,8 @@ spin.addEventListener('click', () => {
   angle += 1440 + 30 + Math.random() * 300;
   disc.style.transform = 'rotate(' + angle + 'deg)';
   setTimeout(() => {
-    played += 1;
-    label.textContent = 'Задание · ' + played + ' / ' + tasks.length;
-    task.textContent = picked;
+    label.textContent = 'Карточка №' + picked.number;
+    task.textContent = picked.text;
     spin.textContent = deck.length ? 'Крутить ещё' : 'Начать новый круг';
     spin.disabled = false;
   }, reducedMotion.matches ? 0 : 1650);
