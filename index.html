@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#191511">
+<title>Бунтарская вечеринка — рулетка</title>
+<style>
+:root { color-scheme: dark; --bg:#191511; --ink:#f7e4d1; --clay:#ee9174; --line:#795443; }
+* { box-sizing:border-box; }
+body { margin:0; min-height:100svh; background:radial-gradient(ellipse at 50% 30%, #3b251d, var(--bg) 67%); color:var(--ink); font-family:system-ui,sans-serif; }
+main { width:min(100%,440px); margin:auto; padding:24px 20px max(24px,env(safe-area-inset-bottom)); text-align:center; }
+header { border-top:1px solid var(--line); padding-top:14px; }
+time { color:var(--clay); font:700 .88rem ui-monospace,monospace; letter-spacing:.19em; }
+h1 { margin:10px 0 15px; font-family:Impact,'Arial Narrow',system-ui,sans-serif; font-size:clamp(1.95rem,9vw,3rem); line-height:1; text-transform:uppercase; }
+.wheel { --size:min(49vw,215px); position:relative; width:var(--size); margin:18px auto 15px; isolation:isolate; }
+.disc { width:100%; aspect-ratio:1; border-radius:50%; border:6px solid #35231b; outline:1px solid var(--clay); background:repeating-conic-gradient(from -15deg,#ad533c 0deg 29deg,#f3a185 29deg 30deg,#623326 30deg 59deg,#f3a185 59deg 60deg); box-shadow:inset 0 0 0 5px #17100d80,0 8px 32px #110b08a0; transition:transform 1.65s cubic-bezier(.12,.72,.12,1); }
+.disc::after { content:''; position:absolute; inset:12%; border:1px dashed #ffc2a5a0; border-radius:50%; }
+.pointer { position:absolute; top:-7px; left:50%; translate:-50%; width:24px; height:27px; background:#ffdfbd; clip-path:polygon(0 0,100% 0,50% 100%); }
+.hub { position:absolute; inset:36%; border-radius:50%; border:1px solid var(--clay); display:grid; place-items:center; background:#261912; color:var(--clay); font-size:clamp(1.5rem,8vw,2.4rem); }
+.card { display:grid; align-content:center; min-height:126px; padding:15px 17px; background:#261c17; border:1px solid var(--line); border-radius:12px; }
+.label { color:var(--clay); font:700 .875rem ui-monospace,monospace; text-transform:uppercase; letter-spacing:.10em; }
+p { margin:7px 0 0; font-size:1.04rem; line-height:1.35; overflow-wrap:anywhere; }
+button { width:100%; min-height:54px; margin-top:12px; padding:10px; border:0; border-radius:9px; background:var(--clay); color:#21130e; font:850 1rem system-ui; text-transform:uppercase; letter-spacing:.05em; cursor:pointer; touch-action:manipulation; }
+button:disabled { opacity:.63; cursor:wait; }
+button:focus-visible { outline:2px solid #ffe6d0; outline-offset:3px; }
+@media(prefers-reduced-motion:reduce) { .disc { transition:none; } }
+</style>
+</head>
+<body>
+<main>
+<header><time datetime="2026-12-12">12.12.2026</time><h1>Бунтарская<br>вечеринка</h1></header>
+<div class="wheel" aria-hidden="true"><div class="disc"></div><div class="hub">✦</div><div class="pointer"></div></div>
+<section class="card" aria-live="polite" aria-atomic="true"><div class="label" id="label">Рулетка заданий</div><p id="task">Крути колесо, чтобы получить задание.</p></section>
+<button type="button" id="spin">Крутить рулетку</button>
+</main>
+<script>
+const tasks = [
+  "Заказать пиво, угостить любого человека в зале и предложить ему присоединиться к нашей бунтарской компании.",
+  "Рассказать интересную историю, связанную с именинником.",
+  "Выбрать из меню одну общую закуску и заказать.",
+  "Пойти на улицу и пригласить прохожего к нам за столик.",
+  "Встать и громко поздравить именинника с днём рождения, чтобы услышал весь бар.",
+  "Станцевать хип-хоп возле нашего столика.",
+  "Договориться с барменом, чтобы угостил нас настойками за счёт заведения.",
+  "Рассказать о безумном поступке, который ты когда-либо совершал.",
+  "Придумать здесь и сейчас дату следующей встречи и собрать всех присутствующих в этот день.",
+  "Пожонглировать предметами, которые есть на столе.",
+  "Договориться, какую песню знают все, и спеть её вместе.",
+  "Подойти познакомиться с двумя-тремя девушками и пригласить их за наш стол.",
+  "Рассказать историю про мальчишник, который был.",
+  "Устроить мини-шоу: выбрать кого-то из зала и придумать с ним сценку на минуту.",
+  "Выпить на брудершафт с кем-то. Если это парень — без поцелуя, только в щёку.",
+  "Попросить у официанта сюрприз от заведения.",
+  "Подойти к любому гостю заведения и дать ему следующую карточку, чтобы он её выполнил.",
+  "Предложить три варианта продолжения вечера.",
+  "Сыграть в бутылочку: раскрутить её на полу и предложить гостям за столиком, на который она укажет, присоединиться.",
+  "Рассказать уморительный анекдот.",
+  "Сделать розу из салфетки и подарить одной или двум девушкам из бара.",
+  "Написать записку и передать девушке из зала.",
+  "Заказать сет шотов и всем выпить.",
+  "Заорать всем вместе: «С днём рождения!»",
+  "Простучать всем вместе на столе припев We Will Rock You.",
+  "Залить именно Нику шот с расстояния не менее 50 см сверху.",
+  "Договориться, чтобы включили свою песню.",
+  "Найти в баре человека, который согласится произнести тост за именинника.",
+  "Устроить танцевальный баттл с кем-то из посетителей бара.",
+  "Сделать совместное фото с незнакомой компанией.",
+  "Позвонить общему знакомому и уговорить его приехать на вечеринку.",
+  "Придумать название коктейля в честь именинника и предложить бармену его приготовить.",
+  "Устроить соревнование по армрестлингу с добровольцем из зала.",
+  "Обменяться каким-нибудь аксессуаром с незнакомцем до конца вечера.",
+  "Попросить незнакомого человека придумать задание для именинника.",
+  "Уговорить кого-нибудь из посетителей показать свой скрытый талант.",
+  "Придумать рекламный слоган для именинника и публично его презентовать.",
+  "Устроить импровизированный стендап про нашу компанию.",
+  "Попросить бармена поставить песню на выбор именинника.",
+  "Собрать пять пожеланий имениннику от незнакомых людей на салфетке.",
+  "Сыграть с незнакомцем в «Камень, ножницы, бумага». Проигравший произносит тост.",
+  "Устроить минутное театрализованное признание в любви к жизни.",
+  "Попросить незнакомую компанию выбрать следующий бар для нашей вечеринки.",
+  "Снять импровизированный музыкальный клип с участниками нашей компании за одну минуту.",
+  "Придумать фирменное рукопожатие и научить ему всех за столом.",
+  "Уговорить незнакомца представиться давним другом именинника и произнести тост от его лица.",
+  "Попросить кого-нибудь из зала нарисовать портрет именинника на салфетке.",
+  "Провести аукцион среди друзей, выставив на продажу одну из своих вещей. Выручку добавить в бюджет вечеринки.",
+  "Уговорить соседний столик обменяться с нами закусками.",
+  "Изобразить одного из присутствующих так, чтобы остальные угадали, кто это.",
+  "Найти человека, у которого день рождения ближе всего к дате рождения именинника.",
+  "Выйти на улицу и записать три видеопоздравления от прохожих.",
+  "Уговорить незнакомца провести пятиминутный мастер-класс по любому его таланту.",
+  "Придумать легенду о нашей компании и убедительно рассказать её незнакомцам.",
+  "Организовать коллективный тост с соседним столиком.",
+  "Рассказать интересную историю, связанную с именинником.",
+  "Рассказать интересную историю, связанную с именинником."
+];
+const spin = document.querySelector('#spin');
+const disc = document.querySelector('.disc');
+const label = document.querySelector('#label');
+const task = document.querySelector('#task');
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+let deck = [];
+let angle = 0;
+let played = 0;
+spin.addEventListener('click', () => {
+  if (!deck.length) {
+    deck = tasks.slice();
+    played = 0;
+  }
+  spin.disabled = true;
+  spin.textContent = 'Крутится…';
+  const index = Math.floor(Math.random() * deck.length);
+  const [picked] = deck.splice(index, 1);
+  angle += 1440 + 30 + Math.random() * 300;
+  disc.style.transform = 'rotate(' + angle + 'deg)';
+  setTimeout(() => {
+    played += 1;
+    label.textContent = 'Задание · ' + played + ' / ' + tasks.length;
+    task.textContent = picked;
+    spin.textContent = deck.length ? 'Крутить ещё' : 'Начать новый круг';
+    spin.disabled = false;
+  }, reducedMotion.matches ? 0 : 1650);
+});
+</script>
+</body>
+</html>
