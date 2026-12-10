@@ -24,6 +24,8 @@ p { margin:7px 0 0; font-size:1.04rem; line-height:1.35; overflow-wrap:anywhere;
 button { width:100%; min-height:54px; margin-top:12px; padding:10px; border:0; border-radius:9px; background:var(--clay); color:#21130e; font:850 1rem system-ui; text-transform:uppercase; letter-spacing:.05em; cursor:pointer; touch-action:manipulation; }
 button:disabled { opacity:.63; cursor:wait; }
 button:focus-visible { outline:2px solid #ffe6d0; outline-offset:3px; }
+footer { margin-top:20px; border-top:1px solid var(--line); }
+footer a { display:inline-grid; place-items:center; min-height:44px; color:var(--clay); font-size:.875rem; text-underline-offset:.2em; }
 @media(prefers-reduced-motion:reduce) { .disc { transition:none; } }
 </style>
 </head>
@@ -33,6 +35,7 @@ button:focus-visible { outline:2px solid #ffe6d0; outline-offset:3px; }
 <div class="wheel" aria-hidden="true"><div class="disc"></div><div class="hub">✦</div><div class="pointer"></div></div>
 <section class="card" aria-live="polite" aria-atomic="true"><div class="label" id="label">Рулетка заданий</div><p id="task">Крути колесо, чтобы получить задание.</p></section>
 <button type="button" id="spin">Крутить рулетку</button>
+<footer><a href="https://t.me/progrinbusiness">Грин | Дневник бунтаря</a></footer>
 </main>
 <script>
 const tasks = [
