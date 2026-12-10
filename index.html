@@ -24,8 +24,10 @@ p { margin:7px 0 0; font-size:1.04rem; line-height:1.35; overflow-wrap:anywhere;
 button { width:100%; min-height:54px; margin-top:12px; padding:10px; border:0; border-radius:9px; background:var(--clay); color:#21130e; font:850 1rem system-ui; text-transform:uppercase; letter-spacing:.05em; cursor:pointer; touch-action:manipulation; }
 button:disabled { opacity:.63; cursor:wait; }
 button:focus-visible { outline:2px solid #ffe6d0; outline-offset:3px; }
-footer { margin-top:20px; border-top:1px solid var(--line); }
-footer a { display:inline-grid; place-items:center; min-height:44px; color:var(--clay); font-size:.875rem; text-underline-offset:.2em; }
+footer { margin-top:20px; padding-top:14px; border-top:1px solid var(--line); }
+footer a { display:flex; align-items:center; justify-content:center; gap:10px; padding:10px 14px; border:1px solid var(--clay); border-radius:9px; background:#39251e; color:var(--ink); text-decoration:none; }
+footer svg { flex:none; width:30px; height:30px; }
+footer a:focus-visible { outline:2px solid #ffe6d0; outline-offset:3px; }
 @media(prefers-reduced-motion:reduce) { .disc { transition:none; } }
 </style>
 </head>
@@ -35,7 +37,15 @@ footer a { display:inline-grid; place-items:center; min-height:44px; color:var(-
 <div class="wheel" aria-hidden="true"><div class="disc"></div><div class="hub">✦</div><div class="pointer"></div></div>
 <section class="card" aria-live="polite" aria-atomic="true"><div class="label" id="label">Рулетка заданий</div><p id="task">Крути колесо, чтобы получить задание.</p></section>
 <button type="button" id="spin">Крутить рулетку</button>
-<footer><a href="https://t.me/progrinbusiness">Грин | Дневник бунтаря</a></footer>
+<footer>
+  <a href="https://t.me/progrinbusiness" aria-label="Грин | Дневник бунтаря — открыть Telegram-канал">
+    <svg viewBox="0 0 32 32" aria-hidden="true">
+      <circle cx="16" cy="16" r="16" fill="#229ED9"/>
+      <path fill="#fff" d="M7.5 15.4 23 9.4c.7-.3 1.3.2 1.1 1l-2.6 12.3c-.2.9-.8 1.1-1.5.7l-4-3-1.9 1.8c-.2.2-.4.4-.8.4l.3-4.1 7.5-6.8c.3-.3-.1-.4-.4-.2l-9.2 5.8-3.9-1.2c-.9-.3-.9-.7-.1-.7Z"/>
+    </svg>
+    <strong>Грин | Дневник бунтаря</strong>
+  </a>
+</footer>
 </main>
 <script>
 const tasks = [
